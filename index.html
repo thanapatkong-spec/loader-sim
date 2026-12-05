@@ -376,6 +376,8 @@ table.rd td{padding:6px;border-bottom:1px solid rgba(255,255,255,.05);vertical-a
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/* three.js backup: if cdnjs is down or blocked, load the same r128 build from jsdelivr */window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script>/* still no three.js: say so instead of a page that silently does nothing */if(!window.THREE)addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;background:#16181a;color:#f2efe6;font:16px/1.6 sans-serif;text-align:center';d.textContent='โหลดระบบภาพ 3 มิติไม่สำเร็จ (three.js) ตรวจสอบอินเทอร์เน็ต แล้วกดรีเฟรชอีกครั้ง';document.body.appendChild(d)})</script>
 <script>
 (()=>{
 const V3=THREE.Vector3, $=id=>document.getElementById(id);

@@ -17,6 +17,9 @@ fs.copyFileSync(path.join(nm, 'three', 'build', 'three.min.js'), path.join(out, 
 swap(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/three\.js\/r128\/three\.min\.js"><\/script>/,
   '<script src="vendor/three.min.js"></script>', 'the three.js CDN script tag');
 
+// the web page's three.js backup loader (jsdelivr) and its error notice are not needed offline
+swap(/<script>\/\* three\.js backup:[^\n]*<\/script>\n<script>\/\* still no three\.js:[^\n]*<\/script>\n/, '', 'the three.js backup loader');
+
 // PeerJS (multiplayer, loaded on demand) → local copy; the network itself is still needed to play together
 fs.copyFileSync(path.join(nm, 'peerjs', 'dist', 'peerjs.min.js'), path.join(out, 'vendor', 'peerjs.min.js'));
 swap(/'https:\/\/cdn\.jsdelivr\.net\/npm\/peerjs@1\.5\.4\/dist\/peerjs\.min\.js'/, "'vendor/peerjs.min.js'", 'the PeerJS URL (MP_LIB)');
