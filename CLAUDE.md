@@ -3,7 +3,7 @@
 Web-based training simulator for wheel-loader operators. Owner: Thanapat (PETSBOX SUPPLY). Talk to the owner in Thai.
 
 ## Stack
-- Single file `index.html`: Three.js r128 (UMD from cdnjs) + a custom position-based-dynamics particle solver for soil. No build step.
+- Single file `index.html`: Three.js r128 (UMD from cdnjs, with a `document.write` backup from jsdelivr if `window.THREE` is missing, and a full-screen notice if both fail) + a custom position-based-dynamics particle solver for soil. No build step.
 - Keep it deployable as a static file (GitHub Pages / Vercel). Keep external scripts on cdnjs or jsdelivr only.
 
 ## Current state (Phase 1 — done)
@@ -59,7 +59,7 @@ Web-based training simulator for wheel-loader operators. Owner: Thanapat (PETSBO
 - "โคก หนอง นา" edition: the workflow also copies `index.html` to `/khoknongna/` (https://thanapatkong-spec.github.io/loader-sim/khoknongna/). `KHOK` (that path or `?app=khok`) adds `body.khok`: starts straight in the sandbox (`reset(lvId,KHOK)`, `reset()` forces `sandbox`, `showMenu()` only closes overlays), renames it (`LEVELS.sandbox.n/name/task`, title, `#sbMapLbl`, `#mpLbl`), hides `#gauges`, `#stats` (ลึกสุด/ดินบนรถ/น้ำในบ่อ), `#bMenu`, `#bHelpMenu`, and doesn't write `loaderLv`. Multiplayer rooms are shared with the main page.
 
 ## Desktop build (`desktop/`)
-- Electron shell (`main.js`) around a generated offline copy of `index.html`: `build-app.js` writes `desktop/app/` and swaps the cdnjs Three.js tag and Google Fonts links for local copies from `node_modules` (`three@0.128.0`, `@fontsource/*`; `peerjs@1.5.4` replaces the `MP_LIB` URL). It throws if those tags change in `index.html`, so update the regexes there when editing them.
+- Electron shell (`main.js`) around a generated offline copy of `index.html`: `build-app.js` writes `desktop/app/` and swaps the cdnjs Three.js tag and Google Fonts links for local copies from `node_modules` (`three@0.128.0`, `@fontsource/*`; `peerjs@1.5.4` replaces the `MP_LIB` URL; the three.js backup loader is stripped). It throws if those tags change in `index.html`, so update the regexes there when editing them.
 - `.github/workflows/desktop.yml` builds the Windows NSIS installer + portable exe on `windows-latest` and an ad-hoc-signed universal macOS dmg on `macos-latest` (no Apple Developer ID / notarization yet) (artifact on every push touching the app, GitHub Release on `v*` tags). NSIS needs Windows (wine on Linux), but `npx electron-builder --win --dir` works on Linux for a quick packaging check.
 - Local check: `xvfb-run` + Playwright `_electron.launch` against `desktop/node_modules/electron/dist/electron`.
 
