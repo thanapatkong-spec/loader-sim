@@ -3,7 +3,7 @@
 Web-based training simulator for wheel-loader operators. Owner: Thanapat (PETSBOX SUPPLY). Talk to the owner in Thai.
 
 ## Stack
-- Single file `index.html`: Three.js r128 (UMD from cdnjs, with a `document.write` backup from jsdelivr if `window.THREE` is missing, and a full-screen notice if both fail) + a custom position-based-dynamics particle solver for soil. No build step.
+- Single file `index.html`: Three.js r128 (UMD from cdnjs, with a `document.write` backup from jsdelivr if `window.THREE` is missing, and a full-screen notice if both fail); if `WebGLRenderer` can't be created even with plain settings, `noWebGL()` shows a Thai full-screen fix-it notice (`#noGL`: hardware acceleration, restart, other browser, get.webgl.org) instead of a menu with no levels + a custom position-based-dynamics particle solver for soil. No build step.
 - Keep it deployable as a static file (GitHub Pages / Vercel). Keep external scripts on cdnjs or jsdelivr only.
 
 ## Current state (Phase 1 — done)
